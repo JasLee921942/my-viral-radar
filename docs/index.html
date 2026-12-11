@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="zh"><head>
+<html lang="zh">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<meta http-equiv="refresh" content="60">
 <script>
 /* 主题:light(默认)/ dark / system,存在 localStorage 'vr-theme',整个网站共用 */
 (function () {
@@ -25,24 +25,569 @@
   window.addEventListener('storage', function (e) { if (e.key === KEY) { pref = e.newValue || 'light'; changed(); } });
 })();
 </script>
-<title>爆款雷达 · 还在加载</title>
+<title>Ms Lee Tuition</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-  :root{color-scheme:light;--bg:#f5f6fa;--text:#151b26;--muted:#586276;--faint:#8a93a4;--ring:#dfe3ea}
-  :root[data-theme="dark"]{color-scheme:dark;--bg:#0a0d13;--text:#e8e8ea;--muted:#9a9aa2;--faint:#6e6e78;--ring:#2a2f3a}
-  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;
-       background:var(--bg);color:var(--text);text-align:center;padding:24px;
-       font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif}
-  .spin{width:34px;height:34px;margin:0 auto 26px;border:3px solid var(--ring);
-        border-top-color:#ff785a;border-radius:50%;animation:s 1s linear infinite}
-  @keyframes s{to{transform:rotate(360deg)}}
-  h1{font-size:23px;margin:0 0 14px;font-weight:600}
-  p{margin:8px 0;color:var(--muted);font-size:15px;line-height:1.75}
-  .hint{margin-top:30px;font-size:13.5px;color:var(--faint)}
-  @media(prefers-reduced-motion:reduce){.spin{animation:none}}
-</style></head><body><div>
-  <div class="spin"></div>
-  <h1>你的页面还在加载中,请稍等</h1>
-  <p>第一次大约需要 20-60 分钟。</p>
-  <p>这一页会自己刷新,你可以先去忙别的。</p>
-  <p class="hint">等很久都没变?回到安装 SOP 第 7 步,<br>到仓库的 Actions 看 Sync Content 有没有跑完。</p>
-</div></body></html>
+  :root {
+    color-scheme: light;
+    --bg: #f5f6fa; --card: #ffffff; --card-hi: #f2f4f8; --border: #e1e5ed; --border-hi: #c8d0dd;
+    --text: #151b26; --muted: #586276; --faint: #8a93a4; --accent: #2563eb; --green: #11905a;
+    --orange: #c2690b; --pink: #d6336c; --red: #d92d2d; --fire1: #ff8a3d; --fire2: #ff4d6d; --hot: #e0561f;
+    --header-bg: rgba(245,246,250,.88); --inset: #f5f6fa; --embed: #eceff5;
+    --shim-a: #eceff5; --shim-b: #f8f9fc; --scroll: #c8d0dd; --scroll-hi: #a9b3c3; --ghost: #b3bccb;
+    --cnt-bg: rgba(21,27,38,.06); --shadow: rgba(30,40,60,.13); --overlay: rgba(245,246,250,.92);
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #0a0d13; --card: #11151d; --card-hi: #151a24; --border: #1d2430; --border-hi: #2c3546;
+    --text: #e8ecf3; --muted: #8a94a6; --faint: #5b6577; --accent: #5ea1ff; --green: #3fd68f;
+    --orange: #f0a33f; --pink: #ff6b9d; --red: #ff5c5c; --fire1: #ff8a3d; --fire2: #ff4d6d; --hot: #ff7a4d;
+    --header-bg: rgba(10,13,19,.86); --inset: #0c0f16; --embed: #080b10;
+    --shim-a: #0b0e15; --shim-b: #121826; --scroll: #232c3b; --scroll-hi: #2c3546; --ghost: #2c3546;
+    --cnt-bg: rgba(255,255,255,.06); --shadow: rgba(0,0,0,.45); --overlay: rgba(6,8,12,.88);
+  }
+  :root {
+    --font: 'Inter', -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    --disp: 'Space Grotesk', 'Inter', -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scrollbar-color: var(--scroll) var(--bg); }
+  body { background: var(--bg); color: var(--text); font-family: var(--font);
+    -webkit-font-smoothing: antialiased; }
+  ::selection { background: rgba(94,161,255,.3); }
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--scroll); border-radius: 8px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--scroll-hi); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+
+  .ic { width: 14px; height: 14px; stroke: currentColor; stroke-width: 2;
+    stroke-linecap: round; stroke-linejoin: round; fill: none; flex: none; }
+
+  header { position: sticky; top: 0; z-index: 50; background: var(--header-bg);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border); padding: 13px 20px 12px; }
+  .hrow { display: flex; flex-wrap: wrap; gap: 9px; align-items: center; max-width: 1440px; margin: 0 auto; }
+  .brand { display: flex; align-items: center; gap: 10px; margin-right: auto; }
+  .mark { width: 31px; height: 31px; border-radius: 9px; display: grid; place-items: center;
+    background: linear-gradient(135deg, var(--fire1), var(--fire2));
+    box-shadow: 0 4px 16px rgba(255,92,80,.35); }
+  .mark .ic { width: 17px; height: 17px; color: #fff; }
+  h1 { font-family: var(--disp); font-size: 16.5px; font-weight: 700; letter-spacing: .2px; white-space: nowrap; line-height: 1.15; }
+  h1 small { display: block; color: var(--faint); font-family: var(--font); font-weight: 400;
+    font-size: 10.5px; letter-spacing: 0; }
+
+  .search { position: relative; }
+  .search > .ic { position: absolute; left: 11px; top: 50%; transform: translateY(-50%);
+    color: var(--faint); width: 13.5px; pointer-events: none; }
+  input#fSearch { background: var(--card); color: var(--text); border: 1px solid var(--border);
+    border-radius: 10px; padding: 8px 12px 8px 32px; font-size: 13px; font-family: var(--font);
+    width: 200px; transition: border-color .18s, background .18s; }
+  input#fSearch:hover { border-color: var(--border-hi); }
+  input#fSearch:focus { border-color: var(--accent); outline: none; }
+  input#fSearch::placeholder { color: var(--faint); }
+
+  select, .btn { background: var(--card); color: var(--text); border: 1px solid var(--border);
+    border-radius: 10px; padding: 8px 11px; font-size: 13px; font-family: var(--font);
+    cursor: pointer; transition: border-color .18s, background .18s, color .18s;
+    display: inline-flex; align-items: center; gap: 6px; }
+  select:hover, .btn:hover { border-color: var(--border-hi); background: var(--card-hi); }
+  .btn:active { transform: scale(.97); }
+  .btn.on { border-color: var(--accent); color: var(--accent); background: rgba(94,161,255,.08); }
+
+  .tabs { display: flex; gap: 7px; flex-wrap: wrap; max-width: 1440px; margin: 12px auto 0; }
+  .trow { display: flex; align-items: flex-start; gap: 10px; max-width: 1440px; margin: 12px auto 0; }
+  .trow .tabs { flex: 1; margin: 0; }
+  .tab { display: inline-flex; align-items: center; gap: 7px; background: var(--card);
+    border: 1px solid var(--border); border-radius: 999px; padding: 6.5px 14px;
+    font-size: 13px; color: var(--muted); cursor: pointer; user-select: none;
+    transition: border-color .18s, background .18s, color .18s, transform .18s; }
+  .tab:hover { border-color: var(--border-hi); color: var(--text); }
+  .tab .cnt { font-family: var(--disp); font-weight: 600; font-size: 11px;
+    background: var(--cnt-bg); padding: 1.5px 7.5px; border-radius: 99px;
+    font-variant-numeric: tabular-nums; }
+  .tab.on { color: var(--text);
+    background: linear-gradient(135deg, rgba(255,138,61,.15), rgba(255,77,109,.15));
+    border-color: rgba(255,120,90,.45); }
+  .tab.on .cnt { background: rgba(255,120,90,.25); }
+  body.dragging .tab.droppable { border-style: dashed; border-color: var(--accent); }
+  .tab.over { background: rgba(94,161,255,.22); color: var(--text); transform: scale(1.07); }
+
+  .chips { display: flex; gap: 6px; flex-wrap: wrap; max-width: 1440px; margin: 9px auto 0; align-items: center; }
+  .chips .lbl { font-size: 12px; color: var(--faint); margin-right: 2px; }
+  .chip2 { display: inline-flex; align-items: center; gap: 5.5px; background: var(--card);
+    border: 1px solid var(--border); border-radius: 999px; padding: 4.5px 12px;
+    font-size: 12px; color: var(--muted); cursor: pointer; user-select: none;
+    transition: border-color .18s, color .18s, background .18s;
+    font-variant-numeric: tabular-nums; }
+  .chip2 .ic { width: 12.5px; height: 12.5px; }
+  .chip2:hover { border-color: var(--border-hi); color: var(--text); }
+  .chip2.on { border-color: rgba(240,163,63,.6); color: var(--orange); background: rgba(240,163,63,.08); }
+
+  main { max-width: 1440px; margin: 22px auto; padding: 0 20px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(305px, 1fr)); gap: 18px; }
+
+  .card { position: relative; background: var(--card); border: 1px solid var(--border);
+    border-radius: 16px; overflow: hidden; display: flex; flex-direction: column;
+    transition: transform .22s cubic-bezier(.2,.7,.3,1), border-color .22s, box-shadow .22s;
+    animation: fadeUp .45s cubic-bezier(.2,.7,.3,1) both; }
+  .card:hover { transform: translateY(-3px); border-color: var(--border-hi);
+    box-shadow: 0 12px 32px var(--shadow); }
+  .card.outlier::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--fire1), var(--fire2)); z-index: 2; }
+  .card[draggable] { cursor: grab; }
+  .card.lifting { opacity: .45; }
+  .card.saved { border-color: var(--green); }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+  .embed { position: relative; width: 100%; aspect-ratio: 4/5; background: var(--embed); }
+  .embed iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .embed .ph { position: absolute; inset: 0; display: grid; place-items: center;
+    background: linear-gradient(110deg, var(--shim-a) 8%, var(--shim-b) 18%, var(--shim-a) 33%);
+    background-size: 200% 100%; animation: shimmer 1.5s linear infinite; }
+  .embed .ph .ic { width: 30px; height: 30px; color: var(--ghost); stroke-width: 1.6; }
+  @keyframes shimmer { to { background-position-x: -200%; } }
+
+  .meta { padding: 13px 15px 14px; display: flex; flex-direction: column; gap: 9px; }
+  .row1 { display: flex; align-items: center; gap: 7px; font-size: 13px; flex-wrap: wrap; }
+  .handle { color: var(--ghost); cursor: grab; display: inline-flex; }
+  .handle .ic { width: 13px; height: 13px; }
+  .who { font-weight: 600; color: var(--accent); text-decoration: none; }
+  .who:hover { text-decoration: underline; }
+  .badge { display: inline-flex; align-items: center; gap: 4px; font-size: 10.5px; font-weight: 500;
+    padding: 2.5px 8px; border-radius: 999px; border: 1px solid var(--border); color: var(--muted); }
+  .badge .ic { width: 10.5px; height: 10.5px; }
+  .badge.bnew { color: var(--pink); border-color: rgba(255,107,157,.45); background: rgba(255,107,157,.07); }
+  .badge.bhorse { color: var(--orange); border-color: rgba(240,163,63,.45); background: rgba(240,163,63,.07); }
+  .badge.bbait { color: var(--accent); border-color: rgba(94,161,255,.4); background: rgba(94,161,255,.07); }
+  .date { margin-left: auto; color: var(--faint); font-size: 11px; font-variant-numeric: tabular-nums; }
+
+  .nums { display: flex; gap: 6px; flex-wrap: wrap; }
+  .num { display: inline-flex; align-items: center; gap: 5px; background: var(--inset);
+    border: 1px solid var(--border); border-radius: 9px; padding: 5px 9px;
+    font-size: 11px; color: var(--muted); }
+  .num .ic { width: 11.5px; height: 11.5px; }
+  .num b { font-family: var(--disp); color: var(--text); font-size: 12.5px; font-weight: 600;
+    font-variant-numeric: tabular-nums; }
+  .num.hot { border-color: rgba(255,122,77,.35); }
+  .num.hot .ic, .num.hot b { color: var(--hot); }
+  .num.x { border-color: rgba(240,163,63,.35); }
+  .num.x .ic, .num.x b { color: var(--orange); }
+  .num.er .ic, .num.er b { color: var(--green); }
+
+  .cap { color: var(--muted); font-size: 12.5px; line-height: 1.55; display: -webkit-box;
+    -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; cursor: pointer; }
+  .cap.open { -webkit-line-clamp: unset; }
+  .cap b { color: var(--text); font-weight: 600; }
+  .ai { border-left: 2px solid var(--orange); background: rgba(240,163,63,.06);
+    padding: 8px 11px; border-radius: 0 10px 10px 0; font-size: 12px; line-height: 1.65;
+    color: var(--muted); }
+  .ai b { color: var(--orange); font-weight: 600; }
+  .mine { border-left: 2px solid var(--green); background: rgba(63,214,143,.06);
+    padding: 8px 11px; border-radius: 0 10px 10px 0; font-size: 12px; line-height: 1.65;
+    color: var(--muted); cursor: pointer; display: -webkit-box; -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical; overflow: hidden; white-space: pre-wrap; }
+  .mine.open { -webkit-line-clamp: unset; }
+  .mine b { color: var(--green); font-weight: 600; }
+
+  .srow { display: flex; align-items: center; gap: 7px; }
+  .srow label { font-size: 12px; color: var(--faint); }
+  .status { flex: 1; padding: 6px 9px; font-size: 12.5px; }
+  .status.s未处理 { color: var(--muted); }
+  .status.s拍摄中 { color: var(--orange); border-color: rgba(240,163,63,.5); }
+  .status.s已处理 { color: var(--green); border-color: rgba(63,214,143,.5); }
+  .status.s跳过 { color: var(--red); border-color: rgba(255,92,92,.5); }
+  .abtn { display: inline-flex; align-items: center; gap: 5px; background: var(--inset);
+    color: var(--muted); border: 1px solid var(--border); border-radius: 9px;
+    padding: 6px 10px; font-size: 11.5px; font-family: var(--font); cursor: pointer;
+    text-decoration: none; transition: color .18s, border-color .18s, transform .1s; }
+  .abtn .ic { width: 12px; height: 12px; }
+  .abtn:hover { color: var(--accent); border-color: rgba(94,161,255,.5); }
+  .abtn:active { transform: scale(.95); }
+
+  .more { text-align: center; margin: 28px 0 44px; }
+  .more button { background: var(--card); color: var(--accent); border: 1px solid var(--border);
+    border-radius: 12px; padding: 11px 30px; font-size: 14px; font-family: var(--font);
+    cursor: pointer; transition: border-color .18s, background .18s; }
+  .more button:hover { border-color: var(--border-hi); background: var(--card-hi); }
+
+  .empty { color: var(--faint); text-align: center; padding: 70px 0; display: flex;
+    flex-direction: column; align-items: center; gap: 12px; font-size: 14px; }
+  .empty .ic { width: 34px; height: 34px; stroke-width: 1.5; color: var(--ghost); }
+
+  footer { color: var(--faint); font-size: 11px; text-align: center; padding: 22px; }
+
+  #toast { position: fixed; bottom: 26px; left: 50%; transform: translateX(-50%) translateY(8px);
+    background: var(--card-hi); border: 1px solid var(--border-hi); border-radius: 11px;
+    padding: 11px 20px; font-size: 13px; display: none; z-index: 99; opacity: 0;
+    box-shadow: 0 12px 32px var(--shadow); transition: opacity .2s, transform .2s; }
+  #toast.show { display: block; opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  .theme { display: inline-flex; gap: 2px; padding: 3px; background: var(--card);
+    border: 1px solid var(--border); border-radius: 10px; }
+  .theme button { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 28px;
+    border: 0; border-radius: 7px; background: transparent; color: var(--faint); cursor: pointer;
+    transition: color .18s, background .18s; }
+  .theme button:hover { color: var(--text); }
+  .theme button[aria-pressed="true"] { background: var(--card-hi); color: var(--accent);
+    box-shadow: inset 0 0 0 1px var(--border-hi); }
+  .theme .ic { width: 15px; height: 15px; }
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+  <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></symbol>
+  <symbol id="i-flame" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.29 1.51 4.04 3 5.5l7 7Z"/></symbol>
+  <symbol id="i-msg" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+  <symbol id="i-trend" viewBox="0 0 24 24"><path d="M22 7l-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/></symbol>
+  <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 9.5l7.1-.6z"/></symbol>
+  <symbol id="i-magnet" viewBox="0 0 24 24"><path d="m6 15-4-4 6.75-6.77a7.79 7.79 0 0 1 11 11L13 22l-4-4 6.39-6.36a2.14 2.14 0 0 0-3-3L6 15"/><path d="m5 8 4 4"/><path d="m12 15 4 4"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+  <symbol id="i-clip" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 12h6"/><path d="M9 16h6"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></symbol>
+  <symbol id="i-video" viewBox="0 0 24 24"><path d="m10 8 6 4-6 4Z"/><rect x="2" y="4" width="20" height="16" rx="3"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></symbol>
+  <symbol id="i-grip" viewBox="0 0 24 24"><circle cx="9" cy="5" r="1"/><circle cx="9" cy="12" r="1"/><circle cx="9" cy="19" r="1"/><circle cx="15" cy="5" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="15" cy="19" r="1"/></symbol>
+  <symbol id="i-pct" viewBox="0 0 24 24"><path d="M19 5 5 19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/></symbol>
+</svg>
+<header>
+  <div class="hrow">
+    <div class="brand">
+      <div class="mark"><svg class="ic"><use href="#i-flame"/></svg></div>
+      <h1>Ms Lee Tuition<small id="updated"></small></h1>
+    </div>
+    <div class="search"><svg class="ic"><use href="#i-search"/></svg>
+      <input id="fSearch" placeholder="搜文案 / hashtag / 账号"></div>
+    <select id="fTracker"><option value="">全部 Tracker</option></select>
+    <select id="fComp"><option value="">全部 Competitor</option></select>
+    <select id="fSort">
+      <option value="x">按 爆款倍数 (vs 自家平均)</option>
+      <option value="score">按 Viral Score</option>
+      <option value="er">按 Engagement Rate</option>
+      <option value="comments">按 Comments</option>
+      <option value="likes">按 Likes</option>
+      <option value="date">按 最新日期</option>
+    </select>
+    <button class="btn" id="fVideo"><svg class="ic"><use href="#i-video"/></svg>只看视频</button>
+
+    <a class="btn" href="team.html" target="_top" title="工作台"><svg class="ic"><use href="#i-users"/></svg>工作台</a>
+  </div>
+  <div class="trow"><div class="tabs" id="tabs"></div>
+    <div class="theme" role="group" aria-label="主题">
+      <button type="button" data-t="light" title="浅色" aria-label="浅色"><svg class="ic"><use href="#i-sun"/></svg></button>
+      <button type="button" data-t="dark" title="深色" aria-label="深色"><svg class="ic"><use href="#i-moon"/></svg></button>
+      <button type="button" data-t="system" title="跟随系统" aria-label="跟随系统"><svg class="ic"><use href="#i-monitor"/></svg></button>
+    </div>
+  </div>
+  <div class="chips" id="presets"></div>
+  <div class="chips" id="trends"></div>
+</header>
+<main>
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty" style="display:none"><svg class="ic"><use href="#i-search"/></svg>没有符合条件的帖子</div>
+  <div class="more" id="moreWrap" style="display:none"><button id="moreBtn">载入更多</button></div>
+</main>
+<footer>数据来源 Supabase · 每周自动更新 · 状态更改即时同步全团队 · 视频由 Instagram 官方 embed 播放</footer>
+<div id="toast"></div>
+<script id="data" type="application/json">[{"id": "DfEf4RqOGOx", "tracker": "Ms Lee Tuition 竞对", "competitor": "teacherivanlim", "caption": "Should your child take Add Maths for IGCSE? 🤔\n\nStill unsure? Talk to me and join a free trial class first.��\n\nBrand new class in November 2026! \n\nComment READY and I’ll send you the class details. 👇\n\nYour Friend,\nTeacher Ivan Lim 🕺🏻\n\n#igcse #addmaths", "transcript": "Apakah anak-anak kamu membuat ad-med untuk exam IGCSE? Ada 5 sebab mengapa anak-anak kamu membuat ad-med untuk IGCSE? Nombor 3, apa yang membuat mereka berjaya? 1. Kualiti Mads menjadi lebih mudah. Mads di A Levels, IB, Foundation, ad-med adalah perjalanan kepada semua mereka. 2. Kualiti Mads mempelajari kakak berjaya 2 tahun awal. IGCSE Mads berhenti pada basic DY di di-X. Tidak, ad-med berjaya lebih jauh. Lain tahun, sebuah kumpulan dari kakak-anak dari Kailas International School kembali ke sekolah selepas mereka pergi ke sekolah. Mereka tak pernah membuat ad-med di IGCSE, jadi mereka beritahu saya Ad-med di sekolah, ia terlalu susah dan kakak-anak saya akan terlalu cepat. Jadi mereka sebenarnya menghubungi kembali ad-med saya supaya mereka tak akan terlepas. Jangan biarkan itu menjadi anak-anak kamu. 3. Kualiti Mads berjaya seperti masalah-masalah dan fikiran kritis. Ad-med adalah, jangan beritahu kamu mana cara untuk menggunakan. Kakak-anak kamu harus membuatnya sendiri. 4. Mereka mempunyai pilihan di universiti. Pada pengguna, komputer, bisnis, banyak kursus memperkenalkan kemahiran yang kuat. 5. Membuat kemahiran tanpa kakak. Sejak keadaan berita baru di-introduci pada tahun 2025, P1 adalah kemahiran tidak. Kakak kamu harus membuat masalah dengan kemahiran mental cepat dan kuat. Jangan risau jika anak-anak kamu harus membuat ad-med, jangan risau, bercakap dengan saya. Saya akan memulakan kemahiran baru ad-med yang baru. Bersangat untuk kelas 3. Tidak menghubungi dan saya akan beri kamu detik.", "brk": "Hook类型: 痛点直击+专业利好\n结构: 抛出升学选科纠结 → 细数5大必学理由(尤其提及跳崖式难度) → 评论区留言领取试听课\n为什么火: 直击国际学校家长对IGCSE选附加数学(Add Maths)的焦虑，给出了权威且具前瞻性的升学建议\n改编角度: 结合Ms Lee的25年资历和UM一等荣誉背景，拍视频直击国际学校家长痛点：为什么孩子IGCSE数学必须补Add Maths？", "my": "其实我是一位1对1的补习老师。\n国际学校的家长常常问我，其实孩子到底要不要上附加数学。\n很多家长以为，只要跟着学校的进度慢慢读，数学成绩就会好。\n其实并不是这样的。\n因为时间是有限的，所有人只有24小时。\n如果你希望孩子学得更扎实，其实有三个方法。\n第一，先看孩子的年级。\n国际学校的本地学生，补习费是每小时RM100到RM130。\n外国学生的收费是每小时RM170到RM200。\n每个学生的情况不一样，所以价钱也会根据年级来调整。\n第二，注意每堂课的时间。\n通常每堂课是一个半小时。\n假期时，我可能会安排在星期一和星期四上课。\n这样孩子才有足够的时间消化和吸收。\n第三，看孩子的学习模式。\n其实我教数学补习已经很久了。\n因为时间很满，基本上是从星期一上课到星期日。\n很忙也很满，感恩！\n以前很多家长遇到孩子数学跟不上时，常常不知道应该怎样做。\n现在只要把时间安排好，孩子就能稳稳地跟着学习。\n请问这个时间表有问题吗？\n如果没有，我们就依照这个时间表来上课了，好吗？", "tags": "igcse, addmaths", "bait": true, "type": "Video", "likes": 762, "comments": 34, "er": 7.1, "followers": 11205, "date": "2026-10-29", "url": "https://www.instagram.com/p/DfEf4RqOGOx/", "video": true, "ratio": 0, "score": 7.71, "status": "未处理", "x": 1.4}, {"id": "Dea3RPinSv9", "tracker": "Ms Lee Tuition 竞对", "competitor": "teacherivanlim", "caption": "O/N 2026 students! \n\n🌟 Want A* in Paper 4 tomorrow? \n\nStop wasting time\n\nSave this post and master these 20 topics first \n 👉 DM me “CHEAT” and I’ll send you ULTIMATE CHEAT SHEET!\n\nFollow @teacherivanlim for more A* tips ⭐", "transcript": "", "brk": "Hook类型: 痛点直击 + 极速拿A承诺\n结构: 痛点警告（停止浪费时间） → 方案抛出（保存并攻克20个核心考点） → 行动呼吁（私信获取独家秘籍）\n为什么火: 直击考前焦虑，用“Cheat Sheet”作为诱饵，极低门槛（发私信）换取高价值干货，互动率极高。\n改编角度: 针对国际学校家长或学生，Ms Lee可推出《大考数学20个必拿分考点》，发私信送独家总结，引流1对1或高端小班。", "my": "其实我是一位一对一的补习老师。\n\n很多国际学校的家长，都以为孩子数学要及格，一定要去买很多贵的练习本。\n\n其实真的不用。\n\n时间是有限的，所有人只有二十四个小时。\n\n第一，先看学生的年级。\n\n其实国际学校补习，初三是一对一每小时RM100。\n\n每堂课是一个半小时。\n\n第二，假期时，我可能会安排在星期一和星期四上课。\n\n这样安排，时间才不会乱。\n\n第三，上课前，我会再次和您确认多一次那个时间。\n\n以前我不知道怎么安排时间，排满了星期一到星期日的课，很满也很忙。\n\n现在我把时间定下来，先跟家长确认好。\n\n请问这个时间表有问题吗？\n\n如果没有，我们就依照这个时间表来上课了，好吗？\n\n请您发WhatsApp私信给我，告诉我孩子的年级。\n\n好的。谢谢。", "tags": "", "bait": false, "type": "Carousel", "likes": 214, "comments": 132, "er": 3.09, "followers": 11205, "date": "2026-10-13", "url": "https://www.instagram.com/p/Dea3RPinSv9/", "video": false, "ratio": 0, "score": 5.44, "status": "未处理", "x": 1.0}, {"id": "Df61XhsHxio", "tracker": "Ms Lee Tuition 竞对", "competitor": "chaletteku", "caption": "有时候，面子是保住了，机会却一个个错过了\n\n因为不好意思告白，最终错过了喜欢的人；\n因为不好意思争取，最终把机会让给了别人；\n\n因为不好意思拍视频，最终错过了时代的风口\n\n当下躲过了尴尬，后来却多了好多句「早知道」\n\n我们好像总在等\n等准备好了，等更有自信了，等不会出丑了\n\n可自信，往往是做过之后才慢慢长出来的\n\n第一次开口会结巴，\n第一次拍视频会僵硬，\n第一次认真尝试，也可能没有结果\n\n这些都没关系\n\n那些从容表达、勇敢争取的人，\n在最开始也经历过你现在害怕的尴尬，只是他们没有停在那里\n\n不是每一次勇敢，都能马上换来结果，\n但只要迈出那一步，你就能为自己换取机会\n\n比起以后说「早知道我也这样」，\n不如现在先允许自己，笨拙地开始🤍\n\n你有没有一件因为「不好意思」，一直没去做的事？\n\n\\#不怕丢脸 #勇敢 #自媒体 #自我成长 #停止内耗", "transcript": "", "brk": "Hook类型: 痛点直击\n结构: 引出痛点（面子换来错过） → 剖析心理（总在等准备好） → 给出解法（允许笨拙开始）\n为什么火: 直击不敢迈出第一步的心理防御，用“早知道”唤醒行动焦虑，引发强共鸣。\n改编角度: 针对国际学校家长或Ms Lee本人，讲因“不好意思/观望”错过数学提分或搞线上副业的时机，呼吁立刻行动。", "my": "其实我是一位一对一的数学补习老师。\n\n有时候，面子是保住了，机会却一个个错过了。\n\n因为不好意思开口，错过了扩大一对一模式的机会；\n因为不好意思尝试，把时间固死在每天二十四小时里；\n\n因为不好意思改变现状，最终只能每天从星期一上课到星期日，很满也很忙。\n\n很多人以为，想要突破收入，必须要辞掉所有的课，或者是重新去学一套复杂的商业模式。\n\n其实不是的，真正的原因是，时间是有限的，所有人只有二十四小时。\n\n你不能在一个时间里，永远只赚一个学生的钱。\n\n这里有三个普通人也能试着去想的方法。\n\n第一个方法，盘点你的时间。\n\n算一算你每天花在学生身上的具体小时数。\n\n看一下你的时间是不是已经从星期一排到了星期日。\n\n看清楚自己的上限在哪里，你才知道为什么要做出改变。\n\n第二个方法，算一下你的学费。\n\n看一下你现在教的是国际学校外国学生，还是本地学生。\n\n国际学校补习，外国学生是每小时一百七十到二百块。\n\n本地学生是每小时一百到一百三。\n\n把你的每小时单价写下来，看清楚你目前的一对一模式到底赚了多少。\n\n第三个方法，尝试调整模式。\n\n想一下除了面对面的一对一，你还能不能做别的事。\n\n比如把你的教学经验整理出来，或者安排假期的时间。\n\n试着在一个时间里，去赚取更多的钱，而不是死守着二十四小时。\n\n我们好像总在等，等排课变少一点，等时间多一点，等不会那么忙了。\n\n可时间往往是自己去挤出来的。\n\n第一次尝试改变会不知道怎么做，第一次想要扩大模式也可能觉得很难。\n\n这些都没关系。\n\n那些已经在尝试不同模式的人，在最开始也经历过你现在排满课的忙碌，只是他们没有停在那里。\n\n比起以后说早知道我也去了解，不如现在先允许自己，去想一想如何突破时间的限制。\n\n请问这个时间表有问题吗？\n\n如果没有，就私信我，我们一起来看看你的时间应该怎么安排，好吗？", "tags": "不怕丢脸, 勇敢, 自媒体, 自我成长, 停止内耗", "bait": false, "type": "Carousel", "likes": 3336, "comments": 9, "er": 4.13, "followers": 80988, "date": "2026-11-19", "url": "https://www.instagram.com/p/Df61XhsHxio/", "video": false, "ratio": 0, "score": 4.15, "status": "未处理", "x": 4.7}, {"id": "DfpPjBDuyBX", "tracker": "Ms Lee Tuition 竞对", "competitor": "chaletteku", "caption": "留言【神图】，我把另外20个修图指令发你！🔥\n\n#chatgpt #修图 #p图 #photoedit #修图指令 #ai修图 #chalette #gpt", "transcript": "拍照的照片先不要刪掉这五个Touch Beauty的指令把你的肺片变成图踢这个指令照片一秒变清晰踢这个指令头发挡点也有了救踢这个指令把你的眼睛打开踢这个指令表情不自然也不怕踢这个指令不用再自己动手调色我整理出另外二十个指令留言 神服 我发给你", "brk": "Hook类型: 痛点直击 + 极速结果\n结构: 痛点引入(照片废片多) → 给出具体解决方案(5个指令) → 引导评论区留言拿福利\n为什么火: 直接戳中用户修图难的痛点，用“一秒变清晰/闭眼变睁眼”的具象化结果吸引停留，诱导评论。\n改编角度: 针对国际学校家长，分享“5个高频数学失分盲区”，引导留言私信获取Ms Lee的25年独家满分答题模板。", "my": "其实我是一位1对1的补习老师。\n\n很多家长以为，要找好的数学老师，只能去补习中心排队。\n\n其实国际学校的学生，根本不用去外面跟别人挤。\n\n第一，上门补习。国际学校的外国学生，一对一是每小时RM170到RM200。\n\n第二，本地学生。一对一补习费，初三是每小时RM100。\n\n第三，时间安排。每堂课是一小时半，假期时可能会安排在星期一和星期四。\n\n其实我以前也是兼职写数学练习本的。\n\n但是，时间是有限的，所有人只有24小时。\n\n以前我只能在一个时间里赚取一个学生的钱，现在也真的排满了课，从星期一上课到星期日。\n\n请问这个时间表有问题吗？\n\n如果没有，请私信我，我们来安排一对一补习时间，好吗？", "tags": "chatgpt, 修图, p图, photoedit, 修图指令, ai修图, chalette, gpt", "bait": true, "type": "Video", "likes": 611, "comments": 604, "er": 1.5, "followers": 80988, "date": "2026-11-12", "url": "https://www.instagram.com/p/DfpPjBDuyBX/", "video": true, "ratio": 0, "score": 2.99, "status": "未处理", "x": 3.4}, {"id": "DfJJDi7RTAt", "tracker": "Ms Lee Tuition 竞对", "competitor": "chaletteku", "caption": "你开始变强大的5个表现，看看自己有吗？\n\n#女性成长 #个人成长 #女强人 #自我提升 #赚钱 #人间清醒 #认知觉醒 #强者思维 #chalette", "transcript": "If I ever ever fall down one time, I'mma keep going on Cause I know I'm a champion and if I take a ticket and I'll still ride till the bitter end of time", "brk": "Hook类型: 数字承诺/痛点直击\n结构: 引出话题（变强大5个表现） → 互动引导（看看自己有吗） → 强者心态背景音乐强化\n为什么火: 利用列表式结构降低认知门槛，结合女性成长和强者思维引发共鸣与自查\n改编角度: 改编为《国际学校家长开始清醒的5个表现，看看你中了几个？》直击家长焦虑并切入Ms Lee资历与一对一上门补习优势", "my": "其实我是一位1对1的补习老师。\n\n很多家长以为，要找好的补习老师，一定要去外面找那种很大的补习中心。\n\n其实不是的，关键是要看老师的资历和上课的方法。\n\n第一，看老师的学历背景。像我自己在2004年毕业于马来亚大学，拿到了一等荣誉学位，底子打得很扎实。\n\n第二，看老师的教学经验。我从2004年到2015年，在中学当过数学老师，教过很多不同程度的学生。\n\n第三，看实际的收费。如果是国际学校的外国学生，一对一补习费是每小时RM170到RM200。\n\n如果是国际学校的本地学生，一对一补习费是每小时RM100到RM130。\n\n其实我从2000年还在大学念书的时候就开始教补习，到现在已经教了超过25年。\n\n以前我教书时，时间常常排得很满，从星期一到星期日都在上课，时间真的是有限的。\n\n现在我会把时间安排好，比如假期时可能安排在星期一和星期四，确保每个学生都能专注上课。\n\n请问家长您的孩子现在读几年级呢？\n\n请把孩子年级发给我，了解一下时间表，好吗？", "tags": "女性成长, 个人成长, 女强人, 自我提升, 赚钱, 人间清醒, 认知觉醒, 强者思维, chalette", "bait": false, "type": "Video", "likes": 2107, "comments": 8, "er": 2.61, "followers": 80988, "date": "2026-10-31", "url": "https://www.instagram.com/p/DfJJDi7RTAt/", "video": true, "ratio": 0, "score": 2.63, "status": "未处理", "x": 3.0}, {"id": "DcOXhm_oW3H", "tracker": "Ms Lee Tuition 竞对", "competitor": "mathletebysaad", "caption": "𝗔 𝗻𝗲𝘄 𝗰𝗵𝗮𝗽𝘁𝗲𝗿 𝗮𝘁 𝗠𝗮𝘁𝗵𝗹𝗲𝘁𝗲 🚀\nWe’re officially bringing 𝗘𝗱𝗲𝘅𝗰𝗲𝗹 𝗜𝗔𝗟 𝗠𝗮𝘁𝗵𝗲𝗺𝗮𝘁𝗶𝗰𝘀 to the Mathlete classroom.\n\n📚 Classes begin: First week of September\n🌟 𝗥𝗲𝗴𝗶𝘀𝘁𝗿𝗮𝘁𝗶𝗼𝗻𝘀 𝗮𝗿𝗲 𝗻𝗼𝘄 𝗟𝗜𝗩𝗘 🌟\n\nIf Edexcel IAL Math is your next step, start your journey with the right structure, guidance and support from Day 1.\n\n🔗 Register now from mathletebysaad.com\n\n#LearnwithMathlete #EdexcelMath #IALMath #Edexcel #MathleteBySaad", "transcript": "", "brk": "Hook类型: 业务官宣/新品发布\n结构: 痛点引入 → 官宣新课程 → 行动呼吁\n为什么火: 精准切中国际学校学生对高难度数学（如Edexcel）的提分需求与开课节点。\n改编角度: 强调Ms Lee马大一级荣誉与25年经验，推出针对国际学校Edexcel/Pre-U数学的小班或冲刺班。", "my": "其实我是一位一对一的补习老师。\n\n很多家长以为，要找数学补习，一定要去大补习中心才有用。\n\n其实不是的，因为时间是有限的，所有人只有二十四个小时。\n\n我只能在一个时间里赚取一个学生的钱，而我现在也真的排满了课，基本上是从星期一上课到星期日。\n\n很满也很忙。感恩！\n\n如果你想帮孩子找数学补习，这里有三个具体的方法。\n\n第一，先看孩子的年级和学校类型。\n\n国际学校的外国学生和本地学生，学习的进度和需求不一样。\n\n第二，直接问清楚补习费是怎么算的。\n\n比如说，初三的一对一补习费是每小时一百令吉。\n\n第三，确定每堂课的时间和假期安排。\n\n通常每堂课是一个半小时，假期时可能会安排在星期一和星期四。\n\n以前，家长要找数学老师，只能到处打听，也不知道老师的资历。\n\n现在，你可以直接了解老师的背景，比如我毕业于马来亚大学，是一等荣誉学位，从两千零四年到二零一五年当过中学数学老师，从两千零0年开始教补习到现在。\n\n请问这个时间表有问题吗？\n\n如果没有，我们就依照这个时间表来上课了，好吗？", "tags": "LearnwithMathlete, EdexcelMath, IALMath, Edexcel, MathleteBySaad", "bait": false, "type": "Video", "likes": 812, "comments": 41, "er": 2.16, "followers": 39520, "date": "2026-08-19", "url": "https://www.instagram.com/p/DcOXhm_oW3H/", "video": true, "ratio": 0, "score": 2.37, "status": "未处理", "x": 3.2}, {"id": "DgH0Xq6kwzl", "tracker": "Ms Lee Tuition 竞对", "competitor": "chaletteku", "caption": "什么是蠢？就是一边渴望改变，一边拒绝行动。\n\n你有没有发现？\n\n很多时候，真正限制我们的，不是能力不够，也不是机会太少，而是我们总想用原来的自己，去换一个不一样的人生。\n\n嘴上说着想改变，行动却永远停留在舒适圈。\n\n害怕失败、害怕被拒绝、害怕做不好，结果就是一年又一年过去，生活还是老样子。\n\n要知道：想法不会改变现状，行动才会。\n\n你不需要等到准备好才开始，也不需要一开始就做到完美，\n\n因为很多答案都是在行动的过程中慢慢找到的。\n\n你想要的生活，不会因为你想得够久就自动出现。\n\n从今天开始，少一点犹豫，多一点行动。\n\n一年后的你，会感谢今天愿意踏出第一步的自己✨\n\n收到回复一个【OK】\n\n\\#自我成长 #女性成长 #自我提升 #创业思维 女性创业", "transcript": "", "brk": "Hook类型: 痛点直击\n结构: 犀利戳中现状 → 分析根源盲点 → 给出行动呼吁\n为什么火: 用大实话直面拖延与思维局限，引发强烈共鸣与转发\n改编角度: 针对国际学校家长，戳中“孩子数学不好却只会焦虑不找老师”的痛点，催促立即预约Ms Lee上门补习。", "my": "其实我是一位1对1的补习老师。\n\n你有没有发现？\n\n很多人一边渴望改变，一边又停在原地。\n\n其实很多人以为，只要继续排满课，生活就会不一样。\n\n但事实上，时间是有限的，所有人只有24小时。\n\n你如果只用原来的模式，一天只能赚一个学生的钱。\n\n其实改变没有那么难，只要从三个具体的方向开始。\n\n第一，先算清楚你的时间。\n\n把星期一到星期日的课表排好，看看自己到底还有多少空档。\n\n因为时间有限，你需要把有限的时间用在更有效率的地方。\n\n这样你才不会每天从早忙到晚，却还是被绑死在一个时间只能赚一份钱的循环里。\n\n第二，搞清楚你的收费。\n\n比如国际学校的外国学生，你可以收RM170到RM200每小时。\n\n本地学生则是收RM100到RM130每小时。\n\n根据不同的学生和年级去调整，而不是盲目地收同样的价钱。\n\n第三，把你的经验整理出来。\n\n像我从2000年开始补习到现在，有超过二十年的经验。\n\n还有University Malaya的一等荣誉学位，以及当过中学数学老师的背景。\n\n这些都是你的价值，可以直接展现给家长看。\n\n以前我真的排满了课，基本上是从星期一上课到星期日，很满也很忙。\n\n但是后来我发现，这样下去收入到顶，因为时间不够用。\n\n现在我开始思考怎么扩大这个模式，在一个时间里赚取更多的钱。\n\n请问这个时间表有问题吗？\n\n如果没有，请私信我，我们来聊聊看你的数学补习应该怎样安排，好吗？", "tags": "自我成长, 女性成长, 自我提升, 创业思维", "bait": false, "type": "Carousel", "likes": 1709, "comments": 14, "er": 2.13, "followers": 80988, "date": "2026-11-24", "url": "https://www.instagram.com/p/DgH0Xq6kwzl/", "video": false, "ratio": 0, "score": 2.16, "status": "未处理", "x": 2.4}, {"id": "DgOiSBnHwur", "tracker": "Ms Lee Tuition 竞对", "competitor": "chaletteku", "caption": "成年人最累的，可能就是一直等别人变成自己想要的样子！\n\n如果你真的有那么多时间去改造别人，\n不如把这些时间用来改变自己\n\n让别人做别人，让自己做自己，不要随意介入别人的事\n\n不八卦！不窥探！不勉强！不逼迫！\n\n成年人的世界不做改造，只做筛选\n\n#成长 #关系 #情感 #清醒", "transcript": "", "brk": "", "my": "其实我是一位1对1的补习老师。\n很多人以为，只要学生的数学成绩不好，老师就一定要花很多时间在后面一直追着、一直逼着学生改。\n其实不是这样的。\n因为时间是有限的，所有人只有24小时。\n如果你真的有那么多时间去逼学生改，不如把心思放在真正想学数学的学生身上。\n我有三个方法，可以帮你省下很多时间。\n第一，先看学生的年级和背景。如果是国际学校的外国学生，国际学校补习费是每小时RM170到RM200。\n第二，如果是国际学校的本地学生，收费是每小时RM100到RM130。\n第三，上课前，我会再次和您确认多一次那个时间，如果没有问题，我们就依照这个时间表来上课。\n以前我的时间真的排满了课，基本上是从星期一上课到星期日，很满也很忙。\n用了这个方法以后，我可以在一个时间里，清楚知道学生的状况，不用花时间去猜。\n请问这个时间表有问题吗？如果没有，我们就依照这个时间表来上课了，好吗？", "tags": "成长, 关系, 情感, 清醒", "bait": false, "type": "Carousel", "likes": 1295, "comments": 2, "er": 1.6, "followers": 80988, "date": "2026-11-27", "url": "https://www.instagram.com/p/DgOiSBnHwur/", "video": false, "ratio": 0, "score": 1.61, "status": "未处理", "x": 1.8}, {"id": "DetkYCEDUxC", "tracker": "Ms Lee Tuition 竞对", "competitor": "chaletteku", "caption": "留言【AI剪辑】，我发你我的秘密！🤫㊙️\n\n#ai #codex #自动剪辑 #ai剪辑 #chatcut #chalette", "transcript": "不要打野你現在看到的字幕我人物旁邊的描邊我後面展示的圖片還有我手上這兩個會旋轉的Logo都是我用一句話讓AI幫我剪輯製作的就算今天你不會剪輯或會設計Videos的畫面也可以輕輕鬆鬆做到我這樣子的特效如果你也想要學會只要用AI實現自動剪輯在下面考驗一個AI剪輯我發你我的秘密", "brk": "", "my": "其实我是一位1对1的补习老师。\n很多人以为，想要增加收入，就一定要无限制地增加上课时间。\n其实不是这样的。\n因为时间是有限的，所有人只有24小时。\n我只能在一个时间里赚取一个学生的钱。\n而我现在也真的排满了课，基本上是从星期一上课到星期日，很满也很忙。\n感恩！\n其实我上课时，也在想怎么扩大这个模式。\n让我可以在一个时间里，赚取更多的钱。\n但是，我真的不知道应该如何做。\n我用了三个方法，来调整我的补习安排。\n第一个方法是区分学生类型。\n国际学校的外国学生，国际学校的本地学生，收费是不一样的。\n国际学校的外国学生，1对1补习费是每小时RM170到RM200。\n本地学生则是每小时RM100到RM130。\n这样可以根据学生的情况，合理安排我的时间。\n第二个方法是固定每堂课的时长。\n通常每堂课是一个半小时。\n假期时，我可能会安排在星期一和星期四。\n这样时间比较好管理，不会太乱。\n第三个方法是提前和家长确认时间。\n上课前，我会再次和您确认多一次那个时间。\n如果没有问题，我们就依照这个时间表来上课。\n以前我的时间排得很乱，经常不知道应该如何兼顾不同的学生。\n现在把时间表和收费都固定下来，生活更有规律了。\n请问这个时间表有问题吗？\n如果没有，我们就依照这个时间表来上课了，好吗？", "tags": "ai, codex, 自动剪辑, ai剪辑, chatcut, chalette", "bait": true, "type": "Video", "likes": 204, "comments": 326, "er": 0.65, "followers": 80988, "date": "2026-10-20", "url": "https://www.instagram.com/p/DetkYCEDUxC/", "video": true, "ratio": 0, "score": 1.46, "status": "未处理", "x": 1.6}, {"id": "DetuMX1uwcl", "tracker": "Ms Lee Tuition 竞对", "competitor": "teacherivanlim", "caption": "Doing this after your Maths paper could cost you your next A*. ⚠️\n\nMaths and Add Maths are done. Show up for your next papers the same way. 🙏\n\nO/N2026 Exam students. Official Results: 14 January. \n\nDon’t panic. Finish strong.\n\nYour #1 Fan, \nTeacher Ivan Lim 🕺🏻", "transcript": "", "brk": "Hook类型: 痛点直击/反常识警告\n结构: 抛出考后危险行为 → 解释扣分原因 → 给出正确备考态度\n为什么火: 抓住学生考完松懈的心理，用焦虑感促使保持专注\n改编角度: 针对国际学校家长，提醒期末考后数学基础没打稳，下学期直接崩盘，推销Ms Lee上门一对一", "my": "其实我是一位1对1的补习老师。\n很多家长以为，考完数学纸之后，孩子就可以直接放松了。\n其实不是这样的。\n真正的关键，是考完之后要马上开始准备下一张考卷，态度不能松懈。\n第一，考完数学后，不要把课本直接收起来。\n因为接下来的科目一样重要，基础要继续顾好。\n每次上课一小时半，时间很快就过去。\n如果这时候放掉，前面的努力就容易白费。\n第二，国际学校的本地学生，每小时学费是RM100到RM130。\n这个价钱包含了一对一的认真指导。\n把时间用在对的地方，成绩才看得到进步。\n第三，如果是外国学生，国际学校补习费是每小时RM170到RM200。\n因为是针对性的教学，所以需要更专注。\n学费是按年级算的，不需要担心隐藏费用。\n以前我的学生，考完一科就觉得没事了，结果下一科没有抓紧，分数掉了下来。\n现在，我会提醒他们保持同样的节奏，考前认真复习。\n请问您孩子的数学学习时间表排好了吗？\n如果没有，请私信我了解详情，我们来安排适合的时间，好吗？", "tags": "1", "bait": false, "type": "Video", "likes": 122, "comments": 0, "er": 1.09, "followers": 11205, "date": "2026-10-20", "url": "https://www.instagram.com/p/DetuMX1uwcl/", "video": true, "ratio": 0, "score": 1.09, "status": "未处理", "x": 0.2}, {"id": "De6m2ZEn4kV", "tracker": "Ms Lee Tuition 竞对", "competitor": "chaletteku", "caption": "Slow days in Hanoi 🇻🇳\n\n#hanoi #vietnam #trip #slowday", "transcript": "", "brk": "Hook类型: 身份共鸣\n结构: 慢节奏风景画面 → 营造松弛感氛围 → 唤起对假期向往\n为什么火: 用高品质的异国慢生活切片，精准击中了高压人群对逃离现实的渴望。\n改编角度: 展现Ms Lee结束全满课表后的松弛一天，对比一对一老师的极度忙碌，引发同行或家长共鸣。", "my": "其实我是一位1对1的补习老师。\n\n很多人以为，要找好的数学补习，一定要去补习中心排队。\n\n其实不是。\n\n我教过很多国际学校的学生，其实上门补习更适合。\n\n第一，一对一教国际学校数学。\n外国学生收费是每小时RM170到RM200。\n每个学生只专注他的进度。\n这样学生问问题不用怕不好意思。\n\n第二，本地学生收费是每小时RM100到RM130。\n一个半小时一堂课。\n假期时，我可能会安排在星期一和星期四。\n时间比较好配合。\n\n第三，看年级报每小时价钱。\n初三数学一对一就是每小时RM100。\n直接讲清楚，不绕圈子。\n上课前，我会再次和您确认多一次那个时间。\n\n以前我当过中学数学老师，也兼职写过数学练习本。\n现在我从星期一上课到星期日，每天都很满也很忙。\n感恩！\n\n请问这个时间表有问题吗？\n如果没有，我们就依照这个时间表来上课了，好吗？", "tags": "hanoi, vietnam, trip, slowday", "bait": false, "type": "Carousel", "likes": 842, "comments": 8, "er": 1.05, "followers": 80988, "date": "2026-10-25", "url": "https://www.instagram.com/p/De6m2ZEn4kV/", "video": false, "ratio": 0, "score": 1.07, "status": "未处理", "x": 1.2}, {"id": "DcVqqHsoiJR", "tracker": "Ms Lee Tuition 竞对", "competitor": "mathletebysaad", "caption": "Our live online classes for 𝗠𝗔𝗬/𝗝𝗨𝗡 𝟮𝟳 - 𝗜𝗚𝗖𝗦𝗘, 𝗢 𝗟𝗲𝘃𝗲𝗹 & 𝗔 𝗟𝗲𝘃𝗲𝗹 𝗠𝗮𝘁𝗵𝘀 are already underway.\n\nStarting early means more time to understand, practise, ask questions and build confidence, without leaving everything for the final stretch.\n\nJoin Mathlete and start your MAY/JUN 2027 journey now 💛\n\nRegistrations are open → mathletebysaad.com\n\n#MathletebySaad #IGCSEMaths #OLevelMaths #ALevelMaths #CambridgeMath", "transcript": "Assalamu alaikum everyone, I hope you guys are doing well. So I'm here to announce that my online classes for all-level IGCSE Maths and Ad Maths and A-Level Maths for exams in May, June, 27 are currently underway. If you still haven't registered, you can still do so directly through the website www.mathsleapisal.com where you will find all the details such as the days and timings. And don't worry, if you have a clash or you can't attend a class life because of time differences, all life classes will be uploaded immediately after class so that you can watch them later or watch them for division. Along with these life classes, you will get detailed notes, a ton of practice material in the form of worksheets and assignments and there will be monthly tests which will be graded with detailed feedback for every student. So it doesn't matter where you are in the world, as long as you have an internet connection, you can join these classes. So that's it, I'll see you guys in class.", "brk": "Hook类型: 痛点直击\n结构: 宣布开课 → 解决时间冲突顾虑 → 罗列超值配套\n为什么火: 直接切中IGCSE/A-Level考生备考焦虑，用全套资源打消网课顾虑。\n改编角度: 针对大马国际学校家长，强调25年资历Ms Lee的一对一或小班网课，解决排期满但想高效备考的痛点。", "my": "其实我是一位1对1的补习老师。\n\n很多人以为，找数学补习老师一定要去外面很大的补习中心，或者每个月花很多钱去报读那些大班。\n\n其实不是这样的，真正重要的是老师能不能针对孩子的进度来教。\n\n第一，你可以直接安排一对一的上门补习。因为时间是有限的，所有人只有24小时，所以我只能在一个时间里教一个学生。这样老师才能真正看懂孩子的数学问题在哪里。\n\n第二，国际学校的补习费是按年级和学生类型来算的。如果是外国学生，国际学校补习费是每小时RM170到RM200。如果是本地学生，初三的一对一数学补习费是每小时RM100。每堂课是一个半小时。\n\n第三，在假期时，我可能会安排在星期一和星期四上课。上课前，我会再次和您确认多一次那个时间。这样安排时间比较稳定，孩子也比较容易吸收。\n\n其实我以前从2000年大学时期就开始给学生补习数学了。后来我还当过中学数学老师，也在几年前当过数学练习本的兼职作家。\n\n以前很多家长不知道孩子数学哪里不会，只能让孩子盲目地去做练习题，结果成绩还是没有起色。\n\n现在，你可以直接在WhatsApp问我学费是怎样算的。请问这个时间表有问题吗？如果没有，我们就依照这个时间表来上课了，好吗？", "tags": "MathletebySaad, IGCSEMaths, OLevelMaths, ALevelMaths, CambridgeMath", "bait": false, "type": "Video", "likes": 365, "comments": 1, "er": 0.93, "followers": 39520, "date": "2026-08-22", "url": "https://www.instagram.com/p/DcVqqHsoiJR/", "video": true, "ratio": 0, "score": 0.93, "status": "未处理", "x": 1.3}, {"id": "DelF7QZlURp", "tracker": "Ms Lee Tuition 竞对", "competitor": "chaletteku", "caption": "留言【风扇】，我把我的制作流程发给你😉㊙️\n\n#风扇变装 #trend #ai #aivideo #higgsfield #chalette", "transcript": "", "brk": "Hook类型: 悬念与趣味视觉变装\n结构: 展示日常物品 → 触发AI变装特效 → 呈现惊艳成品\n为什么火: 利用流畅的AI视觉反差和互动引导（留言获取流程）瞬间抓取注意力并促进私信转化\n改编角度: 展示学生错题本变成满分试卷的AI变装过程，引导留言获取Ms Lee的25年独家数学解题秘籍", "my": "其实我是一位一对一的补习老师。\n因为时间是有限的。\n所有人只有二十四小时。\n我只能在一个时间里赚取一个学生的钱。\n而我现在也真的排满了课。\n基本上是从星期一上课到星期日。\n很满也很忙。\n感恩。\n\n其实很多老师以为。\n要把收入提高。\n就只能不断增加上课的小时数。\n或者一直疯狂收学生。\n其实不是这样的。\n真正的原因是。\n你的时间和模式被绑死了。\n\n今天分享三个我正在面对的方法。\n第一。\n你要先算清楚自己每一个小时的时间价值。\n国际学校补习。\n外国学生的收费是每小时一百七十到两百令吉。\n本地学生的收费是每小时一百到一百三十令吉。\n这样你才知道。\n你的时间到底卖给谁才划算。\n第二。\n固定好你的上课时间。\n像我初三的学生。\n一对一补习费是每小时一百令吉。\n每堂课是一个半小时。\n假期时安排在星期一和星期四。\n把时间表排好。\n不要临时乱改。\n第三。\n你要开始思考怎么扩大这个模式。\n因为我现在的课已经排到很满。\n我也在想。\n怎么让我在一个时间里。\n赚取更多的钱。\n\n其实我以前也是这样。\n每天从早教到晚。\n卡在时间不够用的问题里。\n后来我开始调整上课的学生类型和时间分配。\n才慢慢理出一点方向。\n\n请问这个时间表有问题吗？\n如果没有。\n请你私信我。\n我们来聊聊你的一对一补习时间应该怎么安排，好吗？", "tags": "风扇变装, trend, ai, aivideo, higgsfield, chalette", "bait": true, "type": "Video", "likes": 387, "comments": 112, "er": 0.62, "followers": 80988, "date": "2026-10-17", "url": "https://www.instagram.com/p/DelF7QZlURp/", "video": true, "ratio": 0, "score": 0.89, "status": "未处理", "x": 1.0}, {"id": "DgZ7hDzp4K_", "tracker": "Ms Lee Tuition 竞对", "competitor": "chaletteku", "caption": "收到留言【OK】，祝大家都能成为更好的自己✨\n\n#女性成长 #女性力量 #个人成长 #顶级思维 #自我提升 #赚钱", "transcript": "這個才是女性的頂級思維第一 努力賺錢這個世界不是所有事情都公平不要一直糾結公布公平把精力放在自己身上你越努力就越有選擇的底氣第二 時刻保持學習不是說你畢業了離開學校了就不用學習了即使已經工作開始賺錢也要不斷學習提升自己的認知和能力讓自己更值錢第三 打敗拖延證千萬不要覺得拖延是一件小事今天的事情拖到明天明天又有新的事情越堆越多最後什麼都做不完一直這樣拖著你就很難把事情做好第四 一定要控制情緒千萬不要被不喜歡的人和事左右情緒別人的一句話一件事不值得你一整天都不開心把心思放回自己身上過好自己的生活第五 保持善良做人要知事故而不事故看懂了人形事故依然願意真誠待人但是 你的善良必須要有風茫要懂得拒絕不能讓別人一再挑戰你的底線收到的話再下面寫一個OK祝大家都能成為更好的自己", "brk": "Hook类型: 身份共鸣/痛点直击\n结构: 引出女性顶级思维概念 → 罗列5条核心认知 → 评论区留言引导结束\n为什么火: 击中当代女性渴望成长、追求经济独立与情绪稳定的心理共鸣。\n改编角度: 针对国际学校家长，借“顶级思维”讲如何帮孩子规划数学与升学，突出UM一等荣誉与25年经验。", "my": "其实我是一位1对1的补习老师。\n因为时间是有限的,所有人只有24小时。\n我只能在一个时间里赚取一个学生的钱。\n很多人以为,只要排满课就能一直賺更多。\n其实不是的。\n时间卖满了,收入也就到顶了。\n今天分享三个方法,看我怎么处理这个问题。\n第一,调整补习费。\n国际学校的外国学生,补习费是每小时RM170到RM200。\n本地学生则是RM100到RM130。\n不同年级和学生类型,收費是不一样的。\n第二,把时间排好。\n假期时,我可能会安排在星期一和星期四。\n每堂课是一个半小时。\n这样可以把时间利用好。\n第三,严格确认时间。\n上课前,我会再次和家长确认多一次那个时间。\n如果没有问题,我们就依照这个时间表来上课。\n以前我的时间排得很满,基本上是从星期一上课到星期日。\n很满也很忙。\n感恩有现在的学生。\n但是时间有限,我一直在想怎样扩大这个模式。\n请问这个时间表有问题吗？\n如果没有，我们就依照这个时间表来上课了，好吗？", "tags": "女性成长, 女性力量, 个人成长, 顶级思维, 自我提升, 赚钱", "bait": true, "type": "Video", "likes": 631, "comments": 18, "er": 0.8, "followers": 80988, "date": "2026-12-01", "url": "https://www.instagram.com/p/DgZ7hDzp4K_/", "video": true, "ratio": 0, "score": 0.85, "status": "未处理", "x": 1.0}, {"id": "Dfey5HOoQgS", "tracker": "Ms Lee Tuition 竞对", "competitor": "mathletebysaad", "caption": "🚨 GIVEAWAY ALERT 🚨\n\nWho wants a brand new ABAKO AB-991EX Scientific Calculator? Worth PKR 3,800 and it could be yours. 🔥\n\n552 functions. Natural textbook display. Built to take you from O Level all the way to uni maths.\n\nEntering takes under a minute:\n1️⃣ Fill out the Google Form\n2️⃣ Share a few quick details (your maths teacher and school)\n3️⃣ Follow @abakocalculators & @mathletebysaad on Instagram\n\n🔗 Enter now → abakotech.com/luckydraw\n\nOpen to everyone, so tell your whole class. Tag the friend who always borrows your calculator. 👇\n\nGood luck, Mathletes! 🚀\n\n#MathletebySaad #ABAKO #Giveaway #OLevelMaths #igcsemaths", "transcript": "", "brk": "Hook类型: 诱饵福利（利益驱动+精准圈粉）\n结构: 痛点/利益物展示 → 参与规则说明 → 行动号召与裂变\n为什么火: 用学生刚需的高端科学计算器做抽奖，直接精准吸引国际学校数学学生。\n改编角度: Ms Lee可送“自编独家备考秘籍”或“高频失分错题本”，吸引国际学校生家长。", "my": "其实我是一位1对1的补习老师。\n很多家长以为，找数学补习一定要花很多钱去补全科，或者去大补习中心。\n其实不是这样的，真正重要的是看老师的资历和教法。\n今天和大家分享3个看数学补习老师的方法。\n第一，先看老师的学历背景。\n比如说，是不是有University Malaya一等荣誉学士学位。\n这样教起中学到Pre-U的数学，才会真正懂里面的概念。\n第二，问清楚老师的教学经验。\n看是不是从2004年就开始在中学教书，或者有二十几年的补习经验。\n因为经验多的老师，一看学生的作业就知道问题在哪里。\n第三，直接了解收费和时间。\n不用绕圈子，直接问清楚是国际学校外国学生，还是本地学生。\n比如说，初三一对一补习费是每小时RM100。\n假期的时候，可能安排在星期一和星期四。\n看清楚这些细节，补习才不会白花钱。\n以前我自己的时间也排得很满，基本上是从星期一上课到星期日，很满也很忙。\n感恩大家的介绍，让我的学生一个接一个来。\n如果您想给孩子安排一对一上门数学补习，可以私信我了解时间表。\n请问这个时间表有问题吗？如果没有，我们就依照这个时间表来上课了，好吗？", "tags": "MathletebySaad, ABAKO, Giveaway, OLevelMaths, igcsemaths", "bait": false, "type": "Image", "likes": 147, "comments": 47, "er": 0.49, "followers": 39520, "date": "2026-11-08", "url": "https://www.instagram.com/p/Dfey5HOoQgS/", "video": false, "ratio": 0, "score": 0.73, "status": "未处理", "x": 1.0}, {"id": "DgRPUv3IIxP", "tracker": "Ms Lee Tuition 竞对", "competitor": "chaletteku", "caption": "留言【光效】，我把Prompt发给你！🔥\n\n#chatgpt #修图 #p图 #photoedit #修图指令 #ai修图 #ailighting #氛围感", "transcript": "Rembrandt, clamshell, split lighting, high key, Venetian blinds, hardtop light, low key, direct flash, dappled light, overcast soft light, golden hour, sodium vapor, fluorescence, practicals only, candle light, fire light, moonlight, flashlight, under lighting, red emergency, lightning flash, backlit silhouette, rim light, colored gels.", "brk": "Hook类型: 行业专业术语大礼包/黑科技清单式展示\n结构: 黄金前3秒直接抛出专业名词列表 → 引导评论区留暗号领取资料\n为什么火: 用极具专业感和稀缺性的硬核干货瞬间建立权威，精准吸引求知欲强的精准粉\n改编角度: 拍一段视频快速罗列国际学校数学高频考点或满分公式，引导家长留言【数学】免费领Ms Lee 25年经验私藏解题秘籍。", "my": "其实我是一位1对1的补习老师。\n很多人以为，补习老师要把数学教好，就要在外面租很大的场地，还要请好几个助教来帮忙。\n其实不是这样的。\n我教数学从2000年开始到现在，发现真正重要的不是场地有多大，而是你的时间怎么安排。\n第一个方法，是收国际学校的外国学生。\n因为他们的学费是每小时RM170到RM200。\n这样你在一个小时里面，可以赚到比较高的学费。\n第二个方法，是收国际学校的本地学生。\n学费是每小时RM100到RM130。\n你可以根据学生是本地的还是外国的，来安排不同的收费。\n第三个方法，是利用假期来调整时间。\n假期时，我可能会安排在星期一和星期四上课。\n这样既可以把时间排满，也不会让自己太累。\n其实我以前也是排满了课，基本上是从星期一上课到星期日，很满也很忙。\n因为时间是有限的，所有人只有24小时。\n我只能在一个时间里，赚取一个学生的钱。\n所以，上课前，我会再次和您确认多一次那个时间。\n请问这个时间表有问题吗？\n如果没有，我们就依照这个时间表来上课了，好吗？\n谢谢。", "tags": "chatgpt, 修图, p图, photoedit, 修图指令, ai修图, ailighting, 氛围感", "bait": true, "type": "Video", "likes": 315, "comments": 62, "er": 0.47, "followers": 80988, "date": "2026-11-28", "url": "https://www.instagram.com/p/DgRPUv3IIxP/", "video": true, "ratio": 0, "score": 0.62, "status": "未处理", "x": 0.7}, {"id": "De1SxjpAot9", "tracker": "Ms Lee Tuition 竞对", "competitor": "chaletteku", "caption": "留言 【video】 ，我发你完整Claude 视频特效prompt 🔥\n\n我最喜欢用的是第 18 😂， 你呢？\n\nFollow 我学会更多AI内容策略\n#claude #claudeai #videoediting #motiongraphics #contentcreator", "transcript": "数据推进打扣清单拉远接视冲刺转场玻璃大致手挥斗动绿幕幻景杂志封面数据远黄丝纸转场手机框标题墙变焦破框黄绕卡片UI世界回顾照片墙文字在表后面组织动态字幕想要19个Cloud视频特效Prob留言Videos我发完整的教程给你", "brk": "Hook类型: 痛点直击+福利诱饵\n结构: 展示大量酷炫特效合集 → 抛出个人最爱引发互动 → 引导留言领资料\n为什么火: 用高视觉冲击的连续特效瞬间抓眼球，结合免费资料包实现高互动率\n改编角度: 拍Ms Lee 25年经验解题秒杀难题或名校学生进步对比，评论区留言领独家满分数学秘籍", "my": "其实我是一位1对1的补习老师。\n\n很多家长以为，要找好的数学老师，只能靠运气慢慢打听。\n\n其实不是，真的。\n\n我从2004年开始教数学到现在，看了很多学生的家长，都是用这几个方法找到合适老师的。\n\n第一，看老师的学历和背景。University Malaya学士，一等荣誉毕业，2004年到2015年当过中学数学老师。这些都是查得到的真实资历。\n\n第二，看教学的年资。我从2000年大学当学生的时候就开始教补习，到现在已经超过25年了。经验多，看一眼就知道学生卡在哪个数学概念。\n\n第三，直接问清楚学费和上课时间。国际学校的本地学生，一对一补习费是每小时RM100到RM130。外国学生则是每小时RM170到RM200。每堂课一个半小时。\n\n以前家长要找一对一上门补习，常常不知道老师底细，也不知道学费怎么算。\n\n现在只要直接发信息问我，看好年级和时间，就可以安排上课了。\n\n请问这个时间表有问题吗？\n\n如果没有，我们就依照这个时间表来上课了，好吗？", "tags": "claude, claudeai, videoediting, motiongraphics, contentcreator", "bait": true, "type": "Video", "likes": 112, "comments": 118, "er": 0.28, "followers": 80988, "date": "2026-10-23", "url": "https://www.instagram.com/p/De1SxjpAot9/", "video": true, "ratio": 0, "score": 0.58, "status": "未处理", "x": 0.7}, {"id": "De3HmCJNPb3", "tracker": "Ms Lee Tuition 竞对", "competitor": "chaletteku", "caption": "一定要远离长期贬低消耗你的人！\n\n#个人成长 #女性成长 #认知觉醒 #人间清醒 #负能量 #内耗", "transcript": "如果你每一次跟一個人見面完你都開始去懷孕你自己我跟你講 這種人你連見都不要再一見了就算是很多年的朋友說話很多年的親戚也可以我跟一個人出去就有兩個原因第一個原因就是我開心我跟你在一起我會有情緒上面的價值第二個東西就是我要做事情要談生意如果這兩個人都沒有站起床一個人說 既然你出去是為了什麼你跟他講我要減肥他就跟你講減什麼肥你不能收的你跟他講我想要找一個健身房去做均找一個老師但他就跟你講你三分鐘的獨當費錢你講什麼都是錯的跟他出去你又沒有辦法快樂得到事業上面的麻煩全部都沒有重要的感覺所以我跟你講我的人生是很少朋友的甚至可以講沒有朋友因為很多人他都是不想你過得好的甚至有些父母都看不順眼他的孩子過得比他還要好人就是會有這種進度的心我不是講你有這個東西是過的但是你能不能控制你自己很多人他沒有辦法控制他自己度自己的心他就會用言語行為來傷害你你要有個成熟的思維你才能夠控制好你自己像小孩子這樣沒有辦法得到這個玩具他就要哭了你不會嗎因為你會控制你自己嗎這個是你行為上面的控制你你剛才在思想上面很多人是不會的就算他上次是50所以他歲數沒有關係是他成熟的問題所以他就會想要懂你懂要你過你就不爽就不要玩玩那該要花更多的時間盡力去更讓你愉快讓你有所成就的人在一起就夠了如果你跟你自己相處就能夠很愉快你完全可以我在你自己的世界裡面", "brk": "Hook类型: 痛点直击\n结构: 抛出断交标准 → 举例窒息对话 → 揭露人性嫉妒本质 → 给出筛选圈子建议\n为什么火: 直面有毒社交与精神内耗，引发大量观众对身边“消耗型朋友”的强烈共鸣\n改编角度: 针对家长痛点，改编为“远离那些打击孩子自信、制造数学焦虑的盲目对比型家长”", "my": "", "tags": "个人成长, 女性成长, 认知觉醒, 人间清醒, 负能量, 内耗", "bait": false, "type": "Video", "likes": 411, "comments": 4, "er": 0.51, "followers": 80988, "date": "2026-10-24", "url": "https://www.instagram.com/p/De3HmCJNPb3/", "video": true, "ratio": 0, "score": 0.52, "status": "未处理", "x": 0.6}, {"id": "Debi0PzETRa", "tracker": "Ms Lee Tuition 竞对", "competitor": "chaletteku", "caption": "留言【Design】，我发你操作流程！😉\n\n#ai #codex #higgsfield #aiads #aicontent #aidesign #chalette", "transcript": "很多人用AI到今天才只會生產一盞土阿拉馬我跟妳講妳太浪費了現在Cordes配一個工具可以直接成為妳的品牌設計團隊妳要做的這種UGC 彈匹 推延模型廣告素材甚至一整套品牌內容都可以用它去操作這個工具就叫做Kits ViewKits View最近新推出來的新的市場主流而Cordes剛好最會去動畫去操作這些東西兩個配菜一起無論妳給它什麼素材它都能夠生素妳想要的東西操作很簡單冒險兩個步驟首先第一個步驟就進去你的Cordes然後妳就可以掛印掛印有夠的其實妳就可以選Kits View按了Kits View過妳就Install Connect然後就Connect了第二個步驟其實就是做素材直接講妳要什麼湯就可以做給妳比如這個全部妳都可以做出來過去妳還要請一整個團隊把妳去做還要等他們幾天現在妳Kits View加Cordes妳要改幾次都可以妳想要完整的流程像妳寫個D站我叫助理發給妳", "brk": "Hook类型: 痛点直击+效率翻倍\n结构: 痛点指出(只会做简单AI图) → 解决方案(AI工具组合) → 行动召唤(留言领教程)\n为什么火: 直接戳中老板想省钱省团队、用AI高效产出商业素材的痛点。\n改编角度: 针对国际学校家长焦虑，拍“别让孩子死背数学公式，25年资深UM学霸老师教你3步理清逻辑，私信了解一对一上门辅导”。", "my": "其实我是一位1对1的补习老师。\n\n很多人做补习做到今天，还以为只能靠自己一堂课一堂课去教。\n我跟妳讲，妳太辛苦了。\n\n其实时间是有限的。所有人只有24小时。\n我只能在一个时间里赚取一个学生的钱。\n\n而我现在也真的排满了课，基本上是从星期一上课到星期日。很满也很忙。感恩！\n\n其实我上Chalette的课，是想要扩大这个模式，让我可以在一个时间里，赚取更多的钱。但是，我真的不知道应该如何做。\n\n其实，真正能够把一对一模式做大，靠的不是每天从早到晚一直上课，而是看妳怎么安排时间跟扩大教学模式。\n\n如果妳也想突破时间的限制，其实可以跟着下面这三个方法去做。\n\n第一个方法，把学生的时间表排好。\n因为时间是有限的，我们要把每一堂课的时间算清楚。\n比如假期时，我可能会安排在星期一和星期四。\n这样做可以让时间用得更有效率，不会浪费。\n\n第二个方法，直接向家长讲清楚收费。\n1对1补习费，初三是每小时RM100。\n每堂课是一个半小时。\n直接讲清楚是什么补习，再讲年级，最后讲每小时多少，不绕弯。\n这样家长听得明白，沟通起来就很省时间。\n\n第三个方法，上课前一定要再跟家长确认。\n但是，上课前，我会再次和您确认多以前那个时间。\n如果没有，我们就依照这个时间表来上课了，好吗？\n这样可以避免时间乱掉，大家也比较安心。\n\n其实我之前也是从星期一忙到星期日，整个人真的很满也很忙。\n后来换了这种安排方式，时间才慢慢理出一点空间。\n\n请问这个时间表有问题吗？\n如果没有，欢迎私信我聊聊妳的补习时间安排，好吗？", "tags": "ai, codex, higgsfield, aiads, aicontent, aidesign, chalette", "bait": true, "type": "Video", "likes": 91, "comments": 80, "er": 0.21, "followers": 80988, "date": "2026-10-13", "url": "https://www.instagram.com/p/Debi0PzETRa/", "video": true, "ratio": 0, "score": 0.41, "status": "未处理", "x": 0.5}, {"id": "DgaMK85oElJ", "tracker": "Ms Lee Tuition 竞对", "competitor": "mathletebysaad", "caption": "One circle, one constant: π 👀 \n\nBig or small, every circle follows the same relationship between its circumference and diameter. That’s what makes π so interesting.\n\nA quick refresher on π and the formula you need to know. 📐\n\n#Mathlete #IGCSEMath #OLevelMath #CircleGeometry #CambridgeMath", "transcript": "This pizza is hiding a secret number. So is every circle in the universe. First measure straight across the middle that's called the diameter. Now measure all the way around by rolling it one full spin that's called the circumference. So how many diameters fit along circumference? One, two, three and a tiny bit more. Try it on a roti, a chai cup, even Jupiter. Always three and a tiny bit. Every single circle. That number is 3.14159 and it's so special it gets its own name. Pi. Its digits go on forever with no repeating pattern. So the distance around any circle is pi times the distance across. A 30 centimeter pizza about 94 centimeters of crust. Follow for more videos like this.", "brk": "Hook类型: 痛点直击 / 生活常识趣味化\n结构: 抛出披萨秘密 → 动手测量直径与周长 → 引出圆周率π → 落地实际生活应用\n为什么火: 用日常生活中吃披萨、转Roti的具象物品解释抽象数学，打破枯燥感。\n改编角度: Ms Lee可拍用家里现成物品（如Roti或杯子）教国际学校学生秒懂几何公式，展现25年名师功底。", "my": "其实我是一位1对1的补习老师。\n国际学校的数学公式，很多学生其实都死记硬背。\n其实每个圆圈里，都藏着一个特别的数字。\n请你拿出一个比萨饼，先量一下中间的直线。\n这个就是直径。\n然后让比萨饼转完整的一圈，量一量外面那一圈的长度。\n这个就是圆周。\n请问，到底有多少个直径，可以放进圆周里面呢？\n答案是一，二，三，再加上一点点。\n不管是一个薄饼，还是一个茶杯，其实都是这样。\n永远都是三个直径，再加上一点点。\n这个数字就是三点一四一五九。\n它特别到有自己的名字，叫做圆周率。\n它的数字会一直延续下去，而且没有重复的规律。\n所以，任何圆圈的周围距离，其实就是圆周率乘上直径的距离。\n三十公分的比萨饼，边皮大约就是九十四公分。\n其实我教过很多国际学校的学生。\n国际学校的数学，真的不需要死记硬背。\n初三的学生，一对一补习费是每小时一百令吉。\n每堂课是一个半小时。\n假期时，我可能会安排在星期一和星期四。\n但是，上课前，我会再次和您确认多一次那个时间。\n请问这个时间表有问题吗？\n如果没有，我们就依照这个时间表来上课了，好吗？", "tags": "Mathlete, IGCSEMath, OLevelMath, CircleGeometry, CambridgeMath", "bait": false, "type": "Video", "likes": 136, "comments": 3, "er": 0.35, "followers": 39520, "date": "2026-12-01", "url": "https://www.instagram.com/p/DgaMK85oElJ/", "video": true, "ratio": 0, "score": 0.37, "status": "未处理", "x": 0.5}, {"id": "DfPCtaaBs_2", "tracker": "Ms Lee Tuition 竞对", "competitor": "chaletteku", "caption": "留言【图生视频】，我教你怎么做！😉\n\n#chatgpt #higgsfield #aivideo #aicontent #chalette", "transcript": "這個可以把這個變成這個這個可以把這個變成這個留言、湖上視頻我教你講過", "brk": "Hook类型: 痛点直击+视觉直观展示\n结构: 展示前后对比 → 抛出简单操作 → 引导留言获取\n为什么火: 用极具视觉冲击的动态转化瞬间抓眼球，门槛极低激发好奇心。\n改编角度: 展示学生原本满江红的数学考卷变成满分A+，引出资深UM一等荣誉数学老师上门一对一。", "my": "其实我是一位1对1的补习老师。\n因为时间是有限的,所有人只有24小时。\n我只能在一个时间里,赚取一个学生的钱。\n\n其实很多老师觉得,要赚更多钱的话,就一定要辞职开补习中心,或者租场地,还要请很多助教。\n真的需要这样吗？\n其实不是这样的。\n\n其实我上Chalette的课,是想要扩大这个模式,让我可以在一个时间里,赚取更多的钱。\n但是,我真的不知道应该如何做。\n所以,我开始摸索几个方法。\n\n第一个方法,是教国际学校的外国学生。\ninternational school的外国学生,补习费是RM170到RM200一个小时。\n这样在一个小时里面,你可以赚到比较多。\n\n第二个方法,是教国际学校的本地学生。\n本地学生的1对1补习费,通常是RM100到RM130一个小时。\n这样你可以根据学生的年级来调整收费。\n\n第三个方法,是做好时间管理。\n假期时,我可能会安排在星期一和星期四上课。\n把时间排满,基本上从星期一上课到星期日,很满也很忙。感恩！\n\n以前我不知道怎么扩大这个模式,每天只能一个时间教一个学生,时间完全被绑住。\n用了这些方法以后,我开始整理自己的时间和收费,把1对1的模式排得满满的。\n\n请问这个时间表有问题吗？\n如果没有,我们就依照这个时间表来上课了,好吗？\n好的。谢谢。", "tags": "chatgpt, higgsfield, aivideo, aicontent, chalette", "bait": true, "type": "Video", "likes": 105, "comments": 52, "er": 0.19, "followers": 80988, "date": "2026-11-02", "url": "https://www.instagram.com/p/DfPCtaaBs_2/", "video": true, "ratio": 0, "score": 0.32, "status": "未处理", "x": 0.4}, {"id": "DgfFFiqvUyP", "tracker": "Ms Lee Tuition 竞对", "competitor": "chaletteku", "caption": "留言【GPT指令】，我把另外50个提示词发给你！😉\n\n#chatgpt #ai #prompt #trend #gpt #photodesign #chalette", "transcript": "", "brk": "Hook类型: 福利诱饵/评论区引流\n结构: 痛点引入 → 给出解决方案 → 引导留言领福利\n为什么火: 用极低门槛的免费资料包精准筛选出高意向客户并激发评论区互动。\n改编角度: 拍摄Ms Lee 25年教学经验的独家数学公式总结，留言“公式”免费送，引流国际学校家长。", "my": "其实我是一位1对1的补习老师。\n很多家长以为，要找好的数学老师，只能去大补习中心排队。\n其实不是这样的。\n一对一上门补习，才是真正能帮孩子解决数学问题的方法。\n第一，时间是有限的。所有人只有24小时，我只能在一个时间里教一个学生，注意力完全在一个人身上。\n第二，国际学校的学生，学习进度跟本地学校不一样。我们需要看具体的年级和课本，安排真正适合的时间。比如假期时，我可能会安排在星期一和星期四。\n第三，直接问清楚学费和收费。1对1补习费，初三是每小时RM100。国际学校补习，外国学生是每小时RM170到RM200，本地学生是每小时RM100到RM130。\n以前，家长不知道怎么安排补习时间，只能到处打听。\n现在，我们直接按年级和上课需求来排时间表。\n请问这个时间表有问题吗？如果没有，我们就依照这个时间表来上课了，好吗？", "tags": "chatgpt, ai, prompt, trend, gpt, photodesign, chalette", "bait": true, "type": "Video", "likes": 107, "comments": 24, "er": 0.16, "followers": 80988, "date": "2026-12-03", "url": "https://www.instagram.com/p/DgfFFiqvUyP/", "video": true, "ratio": 0, "score": 0.22, "status": "未处理", "x": 0.2}, {"id": "DfjnQ3NiIK3", "tracker": "Ms Lee Tuition 竞对", "competitor": "mathletebysaad", "caption": "Your MAY/JUN27 𝗔𝟮 𝗟𝗲𝘃𝗲𝗹 𝗠𝗮𝘁𝗵𝗲𝗺𝗮𝘁𝗶𝗰𝘀 exam dates are here! \n\nIf you’re appearing for Cambridge A2 Level Mathematics (9709), save this timetable and keep track of all four papers.\n\n🗓️ 𝟕 𝐌𝐚𝐲: 𝐏𝐚𝐩𝐞𝐫 𝟒𝟐 – 𝐌𝐞𝐜𝐡𝐚𝐧𝐢𝐜𝐬 + 𝐏𝐚𝐩𝐞𝐫 𝟔𝟐 – 𝐏𝐫𝐨𝐛𝐚𝐛𝐢𝐥𝐢𝐭𝐲 & 𝐒𝐭𝐚𝐭𝐢𝐬𝐭𝐢𝐜𝐬 𝟐\n🗓️ 𝟏𝟏 𝐌𝐚𝐲: 𝐏𝐚𝐩𝐞𝐫 𝟓𝟐 – 𝐏𝐫𝐨𝐛𝐚𝐛𝐢𝐥𝐢𝐭𝐲 & 𝐒𝐭𝐚𝐭𝐢𝐬𝐭𝐢𝐜𝐬 𝟏\n🗓️ 𝟏𝟒 𝐌𝐚𝐲: 𝐏𝐚𝐩𝐞𝐫 𝟑𝟐 - 𝐏𝐮𝐫𝐞 𝐌𝐚𝐭𝐡𝐞𝐦𝐚𝐭𝐢𝐜𝐬 𝟑\n\nOur live classes are currently in progress. If you’d like to catch up and join the preparation, register now from mathletebysaad.com\n\n#A2LevelMaths #CambridgeMaths #AlevelMathematics #MAYJUN27 #MathleteBySaad", "transcript": "", "brk": "Hook类型: 痛点直击\n结构: 考试时间节点预警 → 罗列各科具体日期 → 顺势推导备考班招生\n为什么火: 精准踩中A-Level考生对大考时间的焦虑节点，提供高价值实用信息。\n改编角度: 针对Ms Lee的Pre-U本地国际学校学生，发布剑桥数学大考倒计时提醒，引导预约最后冲刺的一对一上门名额。", "my": "其实很多国际学校的家长，最近都在问我数学考试的时间表。\n\n其实大家以为，只要看着考试日期表，让孩子自己在家拼命做历年考题，就能把数学成绩提上去。\n\n其实真的不是这样的。因为时间是有限的，所有人只有二十四个小时。\n\n首先，您可以看一下孩子的年级和学校类型。国际学校的外国学生和本地学生，学习的进度和难点真的很不一样。\n\n其次，国际学校补习费是按小时计算的。外国学生是一小时一百七十到二百令吉，本地学生是一小时一百到一百三十令吉。\n\n最后，上课时间其实可以灵活安排。比如假期时，我可能会安排在星期一和星期四。\n\n其实我是一位一对一的补习老师。我的学士学位是一九七八年毕业的马来亚大学一等荣誉。我从二零零四年到二零一五年在中学教过数学。而且我从二零零零年当大学生时就开始教补习，一直到现在的。\n\n以前我只能在一个时间里赚取一个学生的钱。而我现在也真的排满了课，基本上是从星期一上课到星期日，很满也很忙。\n\n现在如果您想了解一对一数学补习的时间和收费，可以通过WhatsApp来问我。\n\n请问这个时间表有问题吗？如果没有，我们就依照这个时间表来上课了，好吗？", "tags": "A2LevelMaths, CambridgeMaths, AlevelMathematics, MAYJUN27, MathleteBySaad", "bait": false, "type": "Carousel", "likes": 55, "comments": 0, "er": 0.14, "followers": 39520, "date": "2026-11-10", "url": "https://www.instagram.com/p/DfjnQ3NiIK3/", "video": false, "ratio": 0, "score": 0.14, "status": "未处理", "x": 0.2}]</script>
+<script>
+const DATA = JSON.parse(document.getElementById('data').textContent);
+const SUPA = 'https://agxgizsiwhgwhcjqzikm.supabase.co';
+const ANON = 'sb_publishable_CY_bH4m8fQlrzm3f8y2Itg__EB5jWdb';
+const STATUSES = ["未处理", "拍摄中", "已处理", "跳过"];
+document.getElementById('updated').textContent = '更新于 2026-12-11 12:14 (GMT+8)';
+const PAGE = 48;
+let shown = PAGE;
+let videoOnly = false;
+let curTab = '全部';
+
+const $ = id => document.getElementById(id);
+const fmt = n => n >= 1e6 ? (n/1e6).toFixed(1)+'M' : n >= 1e3 ? (n/1e3).toFixed(1)+'K' : String(n);
+const getKey = () => ANON;  // anon key is baked in — safe, can only change status
+const I = n => '<svg class="ic"><use href="#i-' + n + '"/></svg>';
+const esc = s => String(s).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const byRec = {}; DATA.forEach(d => byRec[d.id] = d);
+const TRENDS = [["自我成长", 2], ["chalette", 2], ["女性成长", 2], ["自我提升", 2]];
+DATA.forEach(d => {
+  d.days = d.date ? Math.max(0, Math.floor((Date.now() - new Date(d.date + 'T00:00:00')) / 864e5)) : null;
+  d.horse = d.followers > 0 && d.followers < 50000 && ((d.x || 0) >= 2 || d.score >= 10);
+});
+const PRESETS = [
+  { k: 'px', icon: 'trend', label: '真爆款 ×2+', f: d => (d.x || 0) >= 2 },
+  { k: 'pn', icon: 'star', label: '近7天', f: d => d.days !== null && d.days <= 7 },
+  { k: 'ph', icon: 'zap', label: '黑马', f: d => d.horse },
+  { k: 'pb', icon: 'magnet', label: '引流帖', f: d => d.bait },
+];
+const presetOn = {};
+
+function toast(msg, ok) {
+  const t = $('toast'); t.textContent = msg; t.classList.add('show');
+  t.style.borderColor = ok ? 'var(--green)' : 'var(--red)';
+  clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 2600);
+}
+
+// filters
+const comps = [...new Set(DATA.map(d => d.competitor))].sort();
+comps.forEach(c => { const o = document.createElement('option'); o.value = c; o.textContent = '@'+c; $('fComp').appendChild(o); });
+[...new Set(DATA.map(d => d.tracker))].forEach(t => { const o = document.createElement('option'); o.value = t; o.textContent = t; $('fTracker').appendChild(o); });
+
+function matchQ(d) {
+  const q = ($('fSearch').value || '').trim().toLowerCase();
+  return !q || (d.caption + ' ' + (d.tags || '') + ' ' + (d.transcript || '') + ' ' + (d.brk || '') + ' ' + d.competitor).toLowerCase().includes(q);
+}
+
+function basePool() {
+  const t = $('fTracker').value, c = $('fComp').value;
+  return DATA.filter(d => (!t || d.tracker === t) && (!c || d.competitor === c) && (!videoOnly || d.video)
+    && matchQ(d) && PRESETS.every(p => !presetOn[p.k] || p.f(d)));
+}
+
+function filtered() {
+  const s = $('fSort').value;
+  let arr = basePool().filter(d => curTab === '全部' || d.status === curTab);
+  const key = { score:'score', er:'er', comments:'comments', likes:'likes', x:'x' }[s];
+  if (s === 'date') arr.sort((a,b) => (b.date||'').localeCompare(a.date||''));
+  else arr.sort((a,b) => (b[key]||0) - (a[key]||0));
+  return arr;
+}
+
+let dragRec = null;
+
+function renderTabs() {
+  const pool = basePool();
+  const counts = { '全部': pool.length };
+  STATUSES.forEach(s => counts[s] = pool.filter(d => d.status === s).length);
+  $('tabs').innerHTML = '';
+  ['全部', ...STATUSES].forEach(name => {
+    const el = document.createElement('div');
+    el.className = 'tab' + (curTab === name ? ' on' : '') + (name !== '全部' ? ' droppable' : '');
+    el.innerHTML = esc(name) + ' <span class="cnt">' + counts[name] + '</span>';
+    el.onclick = () => { curTab = name; shown = PAGE; render(); };
+    if (name !== '全部') {
+      el.ondragover = e => { if (dragRec) { e.preventDefault(); el.classList.add('over'); } };
+      el.ondragleave = () => el.classList.remove('over');
+      el.ondrop = e => {
+        e.preventDefault(); el.classList.remove('over');
+        const d = byRec[dragRec]; dragRec = null;
+        if (d && d.status !== name) setStatus(d, name);
+      };
+    }
+    $('tabs').appendChild(el);
+  });
+}
+
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const el = e.target, pid = el.dataset.pid;
+      if (!el.querySelector('iframe')) {
+        const f = document.createElement('iframe');
+        f.src = 'https://www.instagram.com/p/' + pid + '/embed/';
+        f.loading = 'lazy'; f.allow = 'autoplay; encrypted-media';
+        el.appendChild(f);
+      }
+      io.unobserve(el);
+    }
+  });
+}, { rootMargin: '400px' });
+
+async function setStatus(d, val) {
+  try {
+    const r = await fetch(SUPA + '/rest/v1/posts?post_id=eq.' + encodeURIComponent(d.id), {
+      method: 'PATCH',
+      headers: { 'apikey': ANON, 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
+      body: JSON.stringify({ status: val })
+    });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    d.status = val;
+    cacheStatus(d.id, val);
+    toast('✓ @' + d.competitor + ' 已移到「' + val + '」', true);
+  } catch (e) {
+    toast('更新失败: ' + e.message + (String(e.message).includes('401') || String(e.message).includes('403') ? ' — 密钥无效?' : ''), false);
+  }
+  render();
+}
+
+function card(d, idx) {
+  const el = document.createElement('div');
+  el.className = 'card' + ((d.x || 0) >= 2 ? ' outlier' : '');
+  el.style.animationDelay = Math.min(idx % PAGE, 14) * 30 + 'ms';
+  el.draggable = true;
+  el.ondragstart = e => {
+    dragRec = d.id;
+    e.dataTransfer.effectAllowed = 'move';
+    el.classList.add('lifting');
+    document.body.classList.add('dragging');
+  };
+  el.ondragend = () => {
+    el.classList.remove('lifting');
+    document.body.classList.remove('dragging');
+    dragRec = null;
+  };
+  const typeIcon = d.video ? 'video' : (d.type === 'Carousel' ? 'layers' : 'image');
+  const days = d.days, horse = d.horse;
+  const ago = days === null ? '' : (days === 0 ? '今天' : days + '天前');
+  const lines = (d.caption || '').split('\n').map(l => l.trim()).filter(Boolean);
+  const hook = lines[0] || '';
+  const tr = (d.transcript && d.transcript !== '(转录失败)' && d.transcript !== '(无口播内容)') ? d.transcript : '';
+  el.innerHTML = `
+    <div class="embed" data-pid="${d.id}"><div class="ph"><svg class="ic"><use href="#i-${typeIcon}"/></svg></div></div>
+    <div class="meta">
+      <div class="row1">
+        <span class="handle" title="拖到上方 tab 即可归类">${I('grip')}</span>
+        <a class="who" href="https://www.instagram.com/${d.competitor}/" target="_blank">@${d.competitor}</a>
+        <span class="badge">${d.type || '-'}</span>
+        ${days !== null && days <= 7 ? '<span class="badge bnew">' + I('star') + '新帖</span>' : ''}
+        ${horse ? '<span class="badge bhorse">' + I('zap') + '黑马</span>' : ''}
+        ${d.bait ? '<span class="badge bbait" title="「留言XX」引流打法 — 评论被引流放大,漏斗设计值得学">' + I('magnet') + '引流</span>' : ''}
+        <span class="date" title="${d.date || ''}">${ago}</span>
+      </div>
+      <div class="nums">
+        <span class="num hot" title="Viral Score">${I('flame')}<b>${d.score}</b></span>
+        ${(d.x || 0) >= 2 ? '<span class="num x" title="是自家平均热度的多少倍">' + I('trend') + '<b>×' + d.x + '</b></span>' : ''}
+        <span class="num er" title="Engagement Rate">${I('pct')}<b>${d.er}%</b></span>
+        <span class="num" title="Likes">${I('heart')}<b>${d.likes > 0 ? fmt(d.likes) : '隐藏'}</b></span>
+        <span class="num" title="Comments">${I('msg')}<b>${fmt(d.comments)}</b></span>
+        <span class="num" title="Followers">${I('users')}<b>${fmt(d.followers)}</b></span>
+      </div>
+      <div class="cap" onclick="this.classList.toggle('open')"></div>
+      ${d.brk ? '<div class="ai" onclick="this.classList.toggle(&quot;open&quot;)"></div>' : ''}
+      ${d.my ? '<div class="mine" onclick="this.classList.toggle(&quot;open&quot;)"></div>' : ''}
+      <div class="srow"><label>状态</label><select class="status btn s${d.status}"></select>
+        <button class="abtn copy" title="复制完整文案">${I('copy')}文案</button>
+        ${tr ? '<button class="abtn mic" title="复制视频口播逐字稿">' + I('mic') + '口播</button>' : ''}
+        ${d.my ? '<button class="abtn minec" title="复制我的改写口播稿(可直接拍)">' + I('mic') + '我的稿</button>' : ''}
+        <button class="abtn brief" title="复制拍摄 Brief(数据+Hook+AI拆解+我的稿+口播稿+文案)">${I('clip')}Brief</button>
+        <a class="abtn" href="${d.url}" target="_blank" title="打开 Instagram 原帖">${I('ext')}</a></div>
+    </div>`;
+  const capEl = el.querySelector('.cap');
+  const restTxt = lines.slice(1).join('\n');
+  capEl.innerHTML = hook ? '<b>' + esc(hook) + '</b>' + (restTxt ? '<br>' + esc(restTxt).replace(/\n/g, '<br>') : '') : '';
+  const aiEl = el.querySelector('.ai');
+  if (aiEl) aiEl.innerHTML = '<b>💡 AI 拆解</b><br>' + esc(d.brk).split(String.fromCharCode(10)).join('<br>');
+  const myEl = el.querySelector('.mine');
+  if (myEl) myEl.innerHTML = '<b>🎬 我的版本(可直接拍)</b><br>' + esc(d.my).split(String.fromCharCode(10)).join('<br>');
+  const sel = el.querySelector('.status');
+  STATUSES.forEach(s => { const o = document.createElement('option'); o.value = s; o.textContent = s; sel.appendChild(o); });
+  sel.value = d.status;
+  sel.onchange = () => setStatus(d, sel.value);
+  el.querySelector('.copy').onclick = () =>
+    navigator.clipboard.writeText(d.caption || '').then(() => toast('✓ 文案已复制', true));
+  const micBtn = el.querySelector('.mic');
+  if (micBtn) micBtn.onclick = () =>
+    navigator.clipboard.writeText(tr).then(() => toast('✓ 口播稿已复制', true));
+  const mineBtn = el.querySelector('.minec');
+  if (mineBtn) mineBtn.onclick = () =>
+    navigator.clipboard.writeText(d.my).then(() => toast('✓ 我的改写稿已复制', true));
+  el.querySelector('.brief').onclick = () => {
+    const NL = String.fromCharCode(10);
+    const parts = ['🎬 爆款参考 @' + d.competitor + ((d.x || 0) >= 2 ? '(自家平均 ×' + d.x + ')' : ''),
+      '📊 🔥' + d.score + ' | ER ' + d.er + '% | ❤️ ' + (d.likes > 0 ? fmt(d.likes) : '隐藏') +
+      ' | 💬 ' + fmt(d.comments) + ' | 👥 ' + fmt(d.followers) + (ago ? ' | ' + ago : ''),
+      '🔗 ' + d.url, '✍️ Hook: ' + hook];
+    if (d.brk) parts.push('——— AI 拆解 ———', d.brk);
+    if (d.my) parts.push('——— 我的版本(可直接拍)———', d.my);
+    if (tr) parts.push('——— 竞对原口播稿 ———', tr);
+    parts.push('——— 完整文案 ———', d.caption || '');
+    navigator.clipboard.writeText(parts.join(NL)).then(() => toast('✓ Brief 已复制,可直接发给拍摄/剪辑', true));
+  };
+  io.observe(el.querySelector('.embed'));
+  return el;
+}
+
+function render() {
+  renderTabs();
+  const arr = filtered();
+  const grid = $('grid'); grid.innerHTML = '';
+  arr.slice(0, shown).forEach((d, i) => grid.appendChild(card(d, i)));
+  $('empty').style.display = arr.length ? 'none' : '';
+  $('moreWrap').style.display = arr.length > shown ? '' : 'none';
+}
+
+
+function applyStatusCache() {
+  try {
+    const c = JSON.parse(localStorage.getItem('st_cache') || '{}');
+    Object.keys(c).forEach(rid => { const d = byRec[rid]; if (d) d.status = c[rid]; });
+  } catch (e) {}
+}
+
+function cacheStatus(rid, val) {
+  try {
+    const c = JSON.parse(localStorage.getItem('st_cache') || '{}');
+    c[rid] = val; localStorage.setItem('st_cache', JSON.stringify(c));
+  } catch (e) {}
+}
+
+// live status refresh (so weekly-baked page shows current statuses)
+async function refreshStatuses() {
+  applyStatusCache(); render();  // last-known statuses first
+  if (Date.now() - (+localStorage.getItem('st_ts') || 0) < 600000) return;  // 10-min throttle
+  localStorage.setItem('st_ts', String(Date.now()));
+  const fresh = {};
+  try {
+    const r = await fetch(SUPA + '/rest/v1/posts?select=post_id,status', { headers: { 'apikey': ANON } });
+    if (!r.ok) return;
+    (await r.json()).forEach(row => {
+      const d = byRec[row.post_id];
+      if (d) d.status = row.status || '未处理';
+      if (row.status && row.status !== '未处理') fresh[row.post_id] = row.status;
+    });
+    localStorage.setItem('st_cache', JSON.stringify(fresh));
+    render();
+  } catch (e) {}
+}
+
+['fTracker','fComp','fSort'].forEach(id => $(id).onchange = () => { shown = PAGE; render(); });
+$('fSearch').oninput = () => { shown = PAGE; render(); };
+$('fVideo').onclick = () => { videoOnly = !videoOnly; $('fVideo').classList.toggle('on', videoOnly); shown = PAGE; render(); };
+$('moreBtn').onclick = () => { shown += PAGE; render(); };
+
+// preset quick filters
+$('presets').innerHTML = '<span class="lbl">快筛</span>';
+PRESETS.forEach(p => {
+  const c = document.createElement('span'); c.className = 'chip2';
+  c.innerHTML = I(p.icon) + esc(p.label);
+  c.onclick = () => { presetOn[p.k] = !presetOn[p.k]; c.classList.toggle('on', presetOn[p.k]); shown = PAGE; render(); };
+  $('presets').appendChild(c);
+});
+
+// trending hashtags among outlier posts
+if (TRENDS.length) {
+  $('trends').innerHTML = '<span class="lbl">爆款热词</span>';
+  TRENDS.forEach(([tag, n]) => {
+    const c = document.createElement('span'); c.className = 'chip2';
+    c.textContent = '#' + tag + ' ' + n;
+    c.onclick = () => { $('fSearch').value = $('fSearch').value === tag ? '' : tag; shown = PAGE; render(); };
+    $('trends').appendChild(c);
+  });
+} else { $('trends').style.display = 'none'; }
+
+render();
+refreshStatuses();
+</script>
+<script>
+(function () {
+  var bs = document.querySelectorAll('.theme button');
+  function mark() { bs.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-t') === vrTheme.get())); }); }
+  bs.forEach(function (b) { b.addEventListener('click', function () { vrTheme.set(b.getAttribute('data-t')); }); });
+  document.addEventListener('themechange', mark);
+  mark();
+})();
+</script>
+</body>
+</html>
